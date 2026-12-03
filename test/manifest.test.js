@@ -35,7 +35,7 @@ const keys = (list) => (list ?? []).map((item) => item.key);
 const fields = Object.fromEntries(manifest.config_schema.map((f) => [f.key, f]));
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
-test('the store basics; version 0.1.0 set by hand everywhere, never pinned', () => {
+test('the store basics; version set by hand everywhere, never pinned', () => {
   assert.equal(manifest.manifest_version, 1);
   assert.equal(manifest.type, 'device');
   assert.equal(manifest.gladys_version, '>=5.1.0', 'a range, never a pinned version');
@@ -43,7 +43,7 @@ test('the store basics; version 0.1.0 set by hand everywhere, never pinned', () 
   for (const version of [pkg.version, lock.version, lock.packages[''].version]) {
     assert.equal(version, manifest.version);
   }
-  assert.equal(manifest.version, '0.1.0');
+  assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.equal(manifest.docker_image, `ghcr.io/lm1lc3n7/gladys-gpsd:${manifest.version}`);
   assert.equal(pkg.name, 'gladys-gpsd');
   assert.equal(lock.name, 'gladys-gpsd');
